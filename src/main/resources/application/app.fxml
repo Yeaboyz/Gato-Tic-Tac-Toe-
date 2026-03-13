@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<Pane fx:id="panelFondo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="500.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AppController">
+   <Label fx:id="lblCierre" layoutX="470.0" layoutY="10.0" onMouseClicked="#click" onMouseEntered="#enter" onMouseExited="#exited" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 15;" text="X">
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+      <font>
+         <Font size="18.0" />
+      </font>
+   </Label>
+   
+   <Label alignment="CENTER" layoutY="30.0" prefHeight="30.0" prefWidth="500.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 0, 1);" text="EL GATO" textAlignment="CENTER">
+      <font>
+         <Font size="24.0" />
+      </font>
+   </Label>
+   
+   <!-- Controles de modo de juego -->
+   <Label layoutX="196.0" layoutY="160.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="Modo de Juego:">
+      <font>
+         <Font size="14.0" />
+      </font>
+   </Label>
+   
+   <RadioButton fx:id="rbHumano" layoutX="141.0" layoutY="212.0" onAction="#cambiarModoJuego" selected="true" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 1, 0, 0, 1);" text="Humano" />
+   <RadioButton fx:id="rbComputadora" layoutX="274.0" layoutY="212.0" onAction="#cambiarModoJuego" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 1, 0, 0, 1);" text="Computadora" />
+   
+   <!-- Campos de jugadores -->
+   <Label layoutX="106.0" layoutY="252.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="Jugador 1:">
+      <font>
+         <Font size="14.0" />
+      </font>
+   </Label>
+   <TextField fx:id="txtJugador1" alignment="CENTER" focusTraversable="false" layoutX="41.0" layoutY="277.0" prefHeight="35.0" prefWidth="200.0" promptText="Nombre del Jugador 1" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e0e0e0; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);" text="Jugador 1" />
+   
+   <Label fx:id="lblJugador2" layoutX="338.0" layoutY="252.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="Jugador 2:">
+      <font>
+         <Font size="14.0" />
+      </font>
+   </Label>
+   <TextField fx:id="txtJugador2" alignment="CENTER" focusTraversable="false" layoutX="272.0" layoutY="277.0" prefHeight="35.0" prefWidth="200.0" promptText="Nombre del Jugador 2" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e0e0e0; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);" text="Jugador 2" />
+   
+   <!-- Selección de símbolo -->
+   <Label layoutX="176.0" layoutY="75.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="Selecciona tu símbolo:">
+      <font>
+         <Font size="14.0" />
+      </font>
+   </Label>
+   
+   <ImageView fx:id="imgCirculo" fitHeight="50.0" fitWidth="50.0" layoutX="151.0" layoutY="102.0" onMouseClicked="#seleccionarCirculo" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);">
+      <Image url="@../images/JugadorCirculo.png" />
+   </ImageView>
+   
+   <ImageView fx:id="imgEquis" fitHeight="50.0" fitWidth="50.0" layoutX="298.0" layoutY="102.0" onMouseClicked="#seleccionarEquis" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);">
+      <Image url="@../images/JugadorEquis.png" />
+   </ImageView>
+   
+   <Label fx:id="lblSimboloSeleccionado" layoutX="300.0" layoutY="235.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 5; -fx-padding: 5;" text="Símbolo: O">
+      <font>
+         <Font size="12.0" />
+      </font>
+   </Label>
+   
+   <!-- Botón iniciar -->
+   <Button fx:id="btnIniciar" layoutX="205.0" layoutY="343.0" maxHeight="50.0" maxWidth="160.0" mnemonicParsing="false" onAction="#iniciar" style="-fx-background-color: pink; -fx-font-weight: bold; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);" text="Iniciar Juego" />
+</Pane>

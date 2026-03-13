@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="500.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.tabController">
+   <cursor>
+      <Cursor fx:constant="S_RESIZE" />
+   </cursor>
+   <Label fx:id="lblCierre" alignment="CENTER" contentDisplay="CENTER" layoutX="470.0" layoutY="14.0" onMouseClicked="#click" onMouseEntered="#enter" onMouseExited="#exited" style="-fx-text-fill: Red; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 15;" text="X">
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+      <font>
+         <Font size="18.0" />
+      </font>
+   </Label>
+
+   <MenuBar layoutX="0.0" layoutY="0.0" prefWidth="500.0">
+      <menus>
+         <Menu text="Archivo">
+            <items>
+               <MenuItem fx:id="menuGuardar" text="Guardar Partida" onAction="#guardarPartida"/>
+            </items>
+         </Menu>
+      </menus>
+   </MenuBar>
+
+   <!-- Jugador 1 -->
+   <ImageView fx:id="imgJugador1" fitHeight="50.0" fitWidth="50.0" layoutX="390.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);">
+      <Image url="@../images/JugadorEquis.png" />
+   </ImageView>
+   
+   <!-- Jugador 2 -->
+   <ImageView fx:id="imgJugador2" fitHeight="50.0" fitWidth="50.0" layoutX="60.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);">
+      <Image url="@../images/JugadorCirculo.png" />
+   </ImageView>
+   
+   <!-- Nombres de jugadores -->
+   <Label fx:id="lblnombrejugadoruno" alignment="CENTER" layoutX="40.0" layoutY="100.0" prefWidth="90.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 5; -fx-padding: 3; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="NAME">
+      <font>
+         <Font size="12.0" />
+      </font>
+   </Label>
+   <Label fx:id="lblnombrejugadordos" alignment="CENTER" layoutX="370.0" layoutY="100.0" prefWidth="90.0" style="-fx-text-fill: Black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 5; -fx-padding: 3; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);" text="NAME">
+      <font>
+         <Font size="12.0" />
+      </font>
+   </Label>
+   
+   <!-- Puntajes -->
+   <Label fx:id="lblpuntajejugadoruno" alignment="CENTER" layoutX="130.0" layoutY="50.0" prefHeight="60.0" prefWidth="60.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="0">
+      <font>
+         <Font size="36.0" />
+      </font>
+   </Label>
+   <Label fx:id="lblpuntajejugadordos" alignment="CENTER" layoutX="310.0" layoutY="50.0" prefHeight="60.0" prefWidth="60.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="0">
+      <font>
+         <Font size="36.0" />
+      </font>
+   </Label>
+   <Label alignment="CENTER" layoutX="220.0" layoutY="50.0" prefHeight="60.0" prefWidth="60.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="Vs">
+      <font>
+         <Font size="24.0" />
+      </font>
+   </Label>
+   
+   <!-- Tablero -->
+   <GridPane fx:id="gridTablero" alignment="CENTER" gridLinesVisible="true" hgap="10.0" layoutX="100.0" layoutY="120.0" minHeight="300.0" prefWidth="300.0" style="-fx-border-color: white; -fx-border-width: 3; -fx-border-radius: 15; -fx-background-color: rgba(255,255,255,0.15); -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 4);" vgap="10.0">
+      <columnConstraints>
+         <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+      </rowConstraints>
+      <cursor>
+         <Cursor fx:constant="NW_RESIZE" />
+      </cursor>
+   </GridPane>
+   
+   <!-- Turno -->
+   <Label fx:id="lblturno" alignment="CENTER" contentDisplay="CENTER" layoutX="100.0" layoutY="440.0" prefHeight="60.0" prefWidth="300.0" style="-fx-text-fill: black; -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="Turno:">
+      <font>
+         <Font size="24.0" />
+      </font>
+   </Label>
+   
+   <!-- Botón Juego Nuevo -->
+   <Button fx:id="btnJuegoNuevo" layoutX="100.0" layoutY="520.0" mnemonicParsing="false" onAction="#juegoNuevo" prefHeight="40.0" prefWidth="140.0" style="-fx-background-color: pink; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="Jugar de nuevo" />
+   
+   <!-- Botón Volver -->
+   <Button fx:id="btnVolver" layoutX="260.0" layoutY="520.0" mnemonicParsing="false" onAction="#volver" prefHeight="40.0" prefWidth="140.0" style="-fx-background-color: red; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);" text="Volver" />
+</AnchorPane>
